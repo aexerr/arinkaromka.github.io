@@ -1,0 +1,180 @@
+:root {
+  --bg-dark: #0e0e0e;
+  --accent: #3f279e;
+  --light: #ffffff;
+  --gray: #b5b5b5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", Arial, sans-serif;
+  background: var(--bg-dark);
+  color: var(--light);
+}
+
+/* ---------- HEADER ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  z-index: 100;
+}
+
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 900;
+  letter-spacing: 3px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.menu a {
+  color: var(--gray);
+  text-decoration: none;
+  padding: 8px 16px;
+  transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: var(--light);
+  background: var(--accent);
+  border-radius: 20px;
+}
+
+/* ---------- MAIN ---------- */
+.container {
+  max-width: 1200px;
+  margin: 60px auto;
+  padding: 0 20px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero img {
+  width: 100%;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* ---------- CARDS ---------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #ffffff;
+  color: #000;
+  border-radius: 18px;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* ---------- ANIMATION ---------- */
+.fade-in {
+  animation: fade 0.8s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  text-align: center;
+  padding: 40px;
+  color: var(--gray);
+}
+/* ---------- IMAGE HOVER ANIMATIONS ---------- */
+
+/* Общий контейнер для изображений */
+.card img,
+.hero img {
+  transition: 
+    transform 0.6s ease,
+    box-shadow 0.6s ease,
+    filter 0.6s ease;
+  will-change: transform;
+}
+
+/* Наведение */
+.card:hover img,
+.hero:hover img {
+  transform: scale(1.08) rotateZ(0.5deg);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 25px #3f279e;
+  filter: contrast(1.05) saturate(1.1);
+}
+
+/* Мягкое "возвышение" карточки */
+.card {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+}
+
+.media {
+  width: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  transition: 
+    transform 0.6s ease,
+    box-shadow 0.6s ease,
+    filter 0.6s ease;
+}
+
+.card:hover .media,
+.hero:hover .media {
+  transform: scale(1.08);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.6),
+    0 0 30px #3f279e;
+}
